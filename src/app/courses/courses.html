@@ -1,0 +1,109 @@
+<div class="max-w-md mx-auto p-6">
+  <h1 class="text-2xl font-bold mb-4">🛒 Liste de courses</h1>
+
+  <!-- Ajouter un article -->
+  <div class="flex gap-2 mb-4">
+    <input
+      #input
+      type="text"
+      placeholder="Nouvel article..."
+      class="border rounded px-3 py-2 flex-1"
+      [value]="new()"
+      (input)="new.set(input.value)"
+      (keyup.enter)="addArticle()"
+    />
+    <button
+      class="bg-red-600 text-white px-4 py-2 rounded disabled:opacity-40"
+      [disabled]="!canAdd()"
+      (click)="addArticle()">
+      Ajouter
+    </button>
+  </div>
+
+  <!-- Filtres -->
+  <div class="flex gap-2 mb-4">
+    <button
+      class="px-3 py-1 rounded border"
+      [class.bg-red-600]="filtre() === 'tous'"
+      [class.text-white]="filtre() === 'tous'"
+      (click)="changerFiltre('tous')">
+      Tous ({{ articles().length }})
+    </button>
+    <button
+      class="px-3 py-1 rounded border"
+      [class.bg-red-600]="filtre() === 'disponibles'"
+      [class.text-white]="filtre() === 'disponibles'"
+      (click)="changerFiltre('disponibles')">
+      À acheter ({{ avaibableArticles().length }})
+    </button>
+    <button
+      class="px-3 py-1 rounded border"
+      [class.bg-red-600]="filtre() === 'achetes'"
+      [class.text-white]="filtre() === 'achetes'"
+      (click)="changerFiltre('achetes')">
+      Achetés ({{ boughtArticles().length }})
+    </button>
+  </div>
+
+  <!-- Barre de progression (computed) -->
+  <div class="mb-4">
+    <div class="flex justify-between text-sm mb-1">
+      <span>Progression</span>
+      <span>{{ progression() }}%</span>
+    </div>
+    <div class="w-full bg-gray-200 rounded h-2">
+      <div class="bg-green-600 h-2 rounded" [style.width.%]="progression()"></div>
+    </div>
+  </div>
+
+  <!-- Liste filtrée -->
+  <ul class="space-y-2">
+    @for (article of filteredArticles(); track article.id) {
+      <li
+        class="flex items-center gap-2 border rounded px-3 py-2 cursor-pointer"
+        [class.border-red-600]="selectedId() === article.id"
+        (click)="selectArticle(article.id)">
+        <input
+          type="checkbox"
+          [checked]="article.buy"
+          (change)="toggleBuy(article.id)"
+        />
+        <span class="flex-1" [class.line-through]="article.buy">{{ article.title }}</span>
+        <button
+          class="text-red-600 font-bold px-2"
+          (click)="removeArticle(article.id); $event.stopPropagation()">
+          ✕
+        </button>
+      </li>
+    } @empty {
+      @switch (filtre()) {
+        @case ('disponibles') { <p class="text-gray-500">Rien à acheter.</p> }
+        @case ('achetes')     { <p class="text-gray-500">Aucun article acheté.</p> }
+        @default              { <p class="text-gray-500">La liste est vide.</p> }
+      }
+    }
+  </ul>
+
+  <!-- Article sélectionné (linkedSignal) -->
+  @if (selectedArticle(); as article) {
+    <div class="mt-4 p-3 bg-gray-100 rounded">
+      <p class="text-sm text-gray-500">Article sélectionné</p>
+      <p class="font-bold">{{ article.title }} — {{ article.buy ? 'acheté ✅' : 'à acheter 🛒' }}</p>
+    </div>
+  }
+
+  <!-- Message (computed) -->
+  @if (emptyStock() && articles().length > 0) {
+    <p class="text-green-600 font-bold mt-4">✅ Tout est acheté !</p>
+  }
+
+  <!-- Actions -->
+  <div class="flex gap-2 mt-4">
+    <button class="px-3 py-1 rounded border" (click)="clearBought()">
+      Supprimer les achetés
+    </button>
+    <button class="px-3 py-1 rounded border" (click)="reset()">
+      Réinitialiser
+    </button>
+  </div>
+</div>
