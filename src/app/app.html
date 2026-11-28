@@ -1,1 +1,23 @@
-<app-courses />
+<div class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <app-header />
+
+  <!-- BODY : deux colonnes -->
+  <main class="flex flex-1">
+
+    <!-- Colonne de gauche : aside vide -->
+    <aside class="w-64 bg-gray-100 border-r p-4">
+    </aside>
+
+    <!-- Colonne de droite : catalogue -->
+    <section class="flex-1 p-4">
+      <app-catalogue />
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <app-footer />
+
+</div>

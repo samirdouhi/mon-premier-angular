@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
-import { Courses } from './courses/courses';
+import { Header } from './header/header';
+import { Footer } from './footer/footer';
+import { Catalogue } from './catalogue/catalogue';
 
 @Component({
   selector: 'app-root',
-  imports: [Courses],
+  imports: [Header, Footer, Catalogue],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

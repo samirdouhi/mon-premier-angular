@@ -73,7 +73,7 @@ export class Courses {
 
   constructor() {
 
-    //  5. EFFECT : une action automatique à chaque changement ==========
+    //  5. EFFECT : une action automatique à chaque changement 
 
     // Effect 1 : affiche les articles disponibles dans la console
     effect(() => {
@@ -99,7 +99,7 @@ export class Courses {
     });
   }
 
-  //7. SET et UPDATE : modifier un signal ==========
+  //. SET et UPDATE : modifier un signal
 
   addArticle() {
     if (!this.canAdd()) return;
